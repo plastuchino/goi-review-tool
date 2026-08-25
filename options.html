@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Stardance Review Notes Assistant — Settings</title>
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <h1>Settings</h1>
+
+    <label for="githubToken">GitHub personal access token</label>
+    <input type="password" id="githubToken" autocomplete="off" />
+    <p class="hint">Needs read access to the repos you'll review (public repo scope is enough for public repos).</p>
+
+    <label for="openrouterKey">OpenRouter API key</label>
+    <input type="password" id="openrouterKey" autocomplete="off" />
+
+    <label for="model">OpenRouter model</label>
+    <input type="text" id="model" />
+    <p class="hint">Defaults to a cost-optimized, Haiku-class model. Change this to swap models without editing code.</p>
+
+    <button id="save">Save</button>
+    <span id="status"></span>
+
+    <script src="options.js"></script>
+  </body>
+</html>

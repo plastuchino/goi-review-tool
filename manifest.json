@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "Stardance Review Notes Assistant",
+  "version": "0.1.0",
+  "description": "Drafts a suggested internal review note for Stardance YSWS review pages by cross-referencing the devlog, the platform's own MAC analysis, and the linked GitHub repo.",
+  "permissions": ["storage"],
+  "host_permissions": [
+    "https://stardance.hackclub.com/*",
+    "https://api.github.com/*",
+    "https://openrouter.ai/*"
+  ],
+  "background": {
+    "scripts": ["background.js"],
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://stardance.hackclub.com/admin/certification/review/*"],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  }
+}
